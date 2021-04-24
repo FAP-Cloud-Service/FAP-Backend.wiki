@@ -93,7 +93,7 @@ Response JSON:
 
 ## Users
 ### Check username
-Route: /api/users/available  
+Route: /api/users/available
 Legacy route: /service/fapservice/checkLoginName
 
 HTTP Method: GET
@@ -101,15 +101,10 @@ HTTP Method: GET
 Headers:  
 None
 
-Request JSON:
-```json
-{
-  "loginName": "xxx-xxx",
-  "passwort": {
-    "passwort": "1234"
-  }
-}
-```
+Parameters:
+|Name            |Type                           |Required                     |
+|----------------|-------------------------------|-----------------------------|
+|id              |string                         |true                         |
 
 Return codes:
 |Case                |Response Code                  |Content                      |
@@ -137,34 +132,77 @@ Headers:
 |----------------|-------------------------------|-----------------------------|
 |Content-Type    |application/json               |true                         |
 
-Parameters:
-|Name            |Type                           |Required                     |
-|----------------|-------------------------------|-----------------------------|
-|land            |string                         |true                         |
-|plz             |string                         |true                         |
-|ort             |string                         |true                         |
-|strasse         |string                         |true                         |
-
-Return codes:
-|Case             |Response Code                  |Content                      |
-|-----------------|-------------------------------|-----------------------------|
-|Ok               |200 OK                         |true                         |
-|Parameter missing|400 BadRequest                 |false                        |
-|Location unknown |404 NotFound                   |false                        |
-|Header missing   |415 UnsupportedMediaType       |false                        |
-
-Response JSON:
+Request JSON:
 ```json
 {
-  "standort": {
-    "laengengrad": 0.0,
-    "breitengrad": 0.0
+  "loginName": "xxx-xxx",
+  "passwort": {
+    "passwort": "1234"
+  },
+  "vorname": "",
+  "nachname": "",
+  "strasse": "",
+  "ort": "",
+  "plz": "",
+  "land": "",
+  "telefon": "",
+  "email": {
+      "adresse": ""
   }
 }
 ```
 
+Return codes:
+|Case             |Response Code                  |Content                      |
+|-----------------|-------------------------------|-----------------------------|
+|Ok               |200 OK                         |false                        |
+|Parameter missing|400 BadRequest                 |false                        |
+|Header missing   |415 UnsupportedMediaType       |false                        |
+|Database Offline |503 Service Unavailable        |false                        |
+
+Response JSON:  
+None
+
 ---
 
 ### Get all users
+Route: /api/users  
+Legacy route: /service/fapservice/getBenutzer
 
----
+HTTP Method: GET
+
+Headers:  
+|Name            |Value                          |Required                     |
+|----------------|-------------------------------|-----------------------------|
+|Accept          |application/json               |true                         |
+
+Parameters:
+|Name            |Type                           |Required                     |
+|----------------|-------------------------------|-----------------------------|
+|login           |string                         |true                         |
+|session         |string                         |true                         |
+
+Return codes:
+|Case                |Response Code                  |Content                      |
+|--------------------|-------------------------------|-----------------------------|
+|Ok                  |200 OK                         |true                         |
+|Parameter missing   |400 BadRequest                 |false                        |
+|Invalid Credentials |401 Unauthorized               |false                        |
+|No users found      |404 NotFound                   |false                        |
+|Header missing      |415 UnsupportedMediaType       |false                        |
+
+Response JSON:
+```json
+[
+    {
+        "loginName": "",
+        "vorname": "",
+        "nachname": ""
+    },
+    {
+        "loginName": "",
+        "vorname": "",
+        "nachname": ""
+    }
+]
+```
