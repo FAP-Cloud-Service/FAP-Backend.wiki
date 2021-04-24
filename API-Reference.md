@@ -9,11 +9,8 @@ Legacy route: /service/fapservice/getStandortPerAdresse
 
 HTTP Method: GET
 
-Headers:
-|Name            |Value                          |Required                     |
-|----------------|-------------------------------|-----------------------------|
-|Accept          |application/json               |true                         |
-|Content-Type    |application/json               |true                         |
+Headers:  
+None
 
 Parameters:
 |Name            |Type                           |Required                     |
@@ -26,10 +23,10 @@ Parameters:
 Return codes:
 |Case             |Response Code                  |Content                      |
 |-----------------|-------------------------------|-----------------------------|
-|Header missing   |415 UnsupportedMediaType       |false                        |
+|Ok               |200 OK                         |true                         |
 |Parameter missing|400 BadRequest                 |false                        |
 |Location unknown |404 NotFound                   |false                        |
-|Ok               |200 OK                         |true                         |
+|Header missing   |415 UnsupportedMediaType       |false                        |
 
 Response JSON:
 ```json
@@ -40,6 +37,8 @@ Response JSON:
   }
 }
 ```
+
+---
 
 ### Login
 Route: /api/login  
@@ -53,20 +52,24 @@ Headers:
 |Accept          |application/json               |true                         |
 |Content-Type    |application/json               |true                         |
 
-Parameters:
-|Name            |Type                           |Required                     |
-|----------------|-------------------------------|-----------------------------|
-|loginName       |string                         |true                         |
-|passwort        |string                         |true                         |
+Request JSON:
+```json
+{
+  "loginName": "xxx-xxx",
+  "passwort": {
+    "passwort": "1234"
+  }
+}
+```
 
 Return codes:
 |Case                |Response Code                  |Content                      |
 |--------------------|-------------------------------|-----------------------------|
-|Header missing      |415 UnsupportedMediaType       |false                        |
+|Ok                  |200 OK                         |true                         |
 |Parameter missing   |400 BadRequest                 |false                        |
 |Invalid Credentials |401 Unauthorized               |false                        |
+|Header missing      |415 UnsupportedMediaType       |false                        |
 |Database Offline    |503 Service Unavailable        |false                        |
-|Ok                  |200 OK                         |true                         |
 
 Response JSON:
 ```json
