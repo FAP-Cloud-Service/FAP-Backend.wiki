@@ -42,4 +42,35 @@ Response JSON:
 ```
 
 ### Login
-...
+Route: /api/login
+Legacy route: /service/fapservice/login
+
+HTTP Method: POST
+
+Headers:
+|Name            |Value                          |Required                     |
+|----------------|-------------------------------|-----------------------------|
+|Accept          |application/json               |true                         |
+|Content-Type    |application/json               |true                         |
+
+Parameters:
+|Name            |Type                           |Required                     |
+|----------------|-------------------------------|-----------------------------|
+|loginName       |string                         |true                         |
+|passwort        |string                         |true                         |
+
+Return codes:
+|Case                |Response Code                  |Content                      |
+|--------------------|-------------------------------|-----------------------------|
+|Header missing      |415 UnsupportedMediaType       |false                        |
+|Parameter missing   |400 BadRequest                 |false                        |
+|Invalid Credentials |401 Unauthorized               |false                        |
+|Database Offline    |503 Service Unavailable        |false                        |
+|Ok                  |200 OK                         |true                         |
+
+Response JSON:
+```json
+{
+  "sessionId": "xxx-xxx"
+}
+```
