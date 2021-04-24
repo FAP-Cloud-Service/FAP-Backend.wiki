@@ -2,13 +2,14 @@
 - [Endpoints](#endpoints)
     - [Coordinates](#coordinates)
     - [Login](#login)
+    - [Users](#users)
 
-## General
+# General
 Base Uri: https://{function_app}.azurewebsites.net/api/{function_name}
 
-## Endpoints
+# Endpoints
 
-### Coordinates
+## Coordinates
 Route: /api/coordinates  
 Legacy route: /service/fapservice/getStandortPerAdresse
 
@@ -47,7 +48,7 @@ Response JSON:
 
 ---
 
-### Login
+## Login
 Route: /api/login  
 Legacy route: /service/fapservice/login
 
@@ -82,5 +83,35 @@ Response JSON:
 ```json
 {
   "sessionId": "xxx-xxx"
+}
+```
+
+---
+
+## Users
+### Check username
+Route: /api/users/available 
+Legacy route: /service/fapservice/checkLoginName
+
+HTTP Method: GET
+
+Headers:  
+None
+
+Parameters:
+|Name            |Type                           |Required                     |
+|----------------|-------------------------------|-----------------------------|
+|id              |string                         |true                         |
+
+Return codes:
+|Case                |Response Code                  |Content                      |
+|--------------------|-------------------------------|-----------------------------|
+|Ok                  |200 OK                         |true                         |
+|Parameter missing   |400 BadRequest                 |false                        |
+
+Response JSON:
+```json
+{
+  "ergebnis": true|false
 }
 ```
