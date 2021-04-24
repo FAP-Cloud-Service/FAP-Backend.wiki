@@ -42,7 +42,7 @@ Response JSON:
 ```
 
 ### Login
-Route: /api/login
+Route: /api/login 
 Legacy route: /service/fapservice/login
 
 HTTP Method: POST
