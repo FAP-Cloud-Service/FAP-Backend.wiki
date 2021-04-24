@@ -93,7 +93,7 @@ Response JSON:
 
 ## Users
 ### Check username
-Route: /api/users/available
+Route: /api/users/available  
 Legacy route: /service/fapservice/checkLoginName
 
 HTTP Method: GET
