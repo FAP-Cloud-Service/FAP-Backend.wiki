@@ -1,3 +1,8 @@
+- [General](#general)
+- [Endpoints](#endpoints)
+    - [Coordinates](#coordinates)
+    - [Login](#login)
+
 ## General
 Base Uri: https://{function_app}.azurewebsites.net/api/{function_name}
 
@@ -10,7 +15,9 @@ Legacy route: /service/fapservice/getStandortPerAdresse
 HTTP Method: GET
 
 Headers:  
-None
+|Name            |Value                          |Required                     |
+|----------------|-------------------------------|-----------------------------|
+|Accept          |application/json               |true                         |
 
 Parameters:
 |Name            |Type                           |Required                     |
