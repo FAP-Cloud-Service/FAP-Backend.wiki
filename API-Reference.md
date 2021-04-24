@@ -3,6 +3,9 @@
     - [Coordinates](#coordinates)
     - [Login](#login)
     - [Users](#users)
+        - [Check username](#check-username)
+        - [Create user](#create-user)
+        - [Get all users](#get-all-users)
 
 # General
 Base Uri: https://{function_app}.azurewebsites.net/api/{function_name}
@@ -90,7 +93,7 @@ Response JSON:
 
 ## Users
 ### Check username
-Route: /api/users/available 
+Route: /api/users/available  
 Legacy route: /service/fapservice/checkLoginName
 
 HTTP Method: GET
@@ -115,3 +118,13 @@ Response JSON:
   "ergebnis": true|false
 }
 ```
+
+---
+
+### Create user
+
+---
+
+### Get all users
+
+---
