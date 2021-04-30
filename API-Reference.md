@@ -11,7 +11,7 @@
         - [Get Location](#get-location)
 
 # General
-Base Uri: https://{function_app}.azurewebsites.net/api/{function_name}
+Base Uri: https://fap-backend-function-app.azurewebsites.net
 
 # Endpoints
 
