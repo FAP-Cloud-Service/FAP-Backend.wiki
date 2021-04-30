@@ -213,7 +213,7 @@ Response JSON:
 
 ## Locations
 ### Set Location
-Route: /api/setlocation
+Route: /api/setlocation  
 Legacy route: /service/fapservice/setStandort
 
 HTTP Method: PUT
@@ -241,7 +241,7 @@ Return codes:
 ---
 
 ### Get Location
-Route: /api/getlocation
+Route: /api/getlocation  
 Legacy route: /service/fapservice/getStandort
 
 HTTP Method: GET
