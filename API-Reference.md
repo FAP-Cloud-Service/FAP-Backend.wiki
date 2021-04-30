@@ -206,3 +206,69 @@ Response JSON:
     }
 ]
 ```
+---
+
+## Locations
+### SetLocation
+Route: /api/setlocation
+Legacy route: /service/fapservice/setStandort
+
+HTTP Method: PUT
+
+Headers:  
+|Name            |Value                          |Required                     |
+|----------------|-------------------------------|-----------------------------|
+|Content-Type    |application/json               |true                         |
+
+Parameters:
+|Name            |Type                           |Required                     |
+|----------------|-------------------------------|-----------------------------|
+|login           |string                         |true                         |
+|session         |string                         |true                         |
+|latitue         |double                         |true                         |
+|longitude       |double                         |true                         |
+
+Return codes:
+|Case               |Response Code                  |Content                      |
+|-------------------|-------------------------------|-----------------------------|
+|Ok                 |200 OK                         |false                        |
+|Parameter missing  |400 BadRequest                 |false                        |
+|Write in DB failed |503 Service Unavailable        |false                        |
+
+---
+
+### GetLocation
+Route: /api/getlocation
+Legacy route: /service/fapservice/getStandort
+
+HTTP Method: GET
+
+Headers:  
+|Name            |Value                          |Required                     |
+|----------------|-------------------------------|-----------------------------|
+|Accept          |application/json               |true                         |
+
+Parameters:
+|Name            |Type                           |Required                     |
+|----------------|-------------------------------|-----------------------------|
+|login           |string                         |true                         |
+|session         |string                         |true                         |
+|userId          |string                         |true                         |
+
+Return codes:
+|Case               |Response Code                  |Content                      |
+|-------------------|-------------------------------|-----------------------------|
+|Ok                 |200 OK                         |true                         |
+|Parameter missing  |400 BadRequest                 |false                        |
+|No Location in DB  |503 Service Unavailable        |false                        |
+|User not logged in |401 Unauthorized               |false                        |
+
+Response JSON:
+```json
+[
+    Coordinates: {
+        "longitude": 00.000,
+        "latitude": 00.000
+    }
+]
+```
