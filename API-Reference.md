@@ -6,6 +6,7 @@
         - [Check username](#check-username)
         - [Create user](#create-user)
         - [Get all users](#get-all-users)
+    - [Locations](#locations)
 
 # General
 Base Uri: https://{function_app}.azurewebsites.net/api/{function_name}
