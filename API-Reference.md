@@ -7,6 +7,8 @@
         - [Create user](#create-user)
         - [Get all users](#get-all-users)
     - [Locations](#locations)
+        - [Set Location](#set-location)
+        - [Get Location](#get-location)
 
 # General
 Base Uri: https://{function_app}.azurewebsites.net/api/{function_name}
@@ -210,7 +212,7 @@ Response JSON:
 ---
 
 ## Locations
-### SetLocation
+### Set Location
 Route: /api/setlocation
 Legacy route: /service/fapservice/setStandort
 
@@ -238,7 +240,7 @@ Return codes:
 
 ---
 
-### GetLocation
+### Get Location
 Route: /api/getlocation
 Legacy route: /service/fapservice/getStandort
 
