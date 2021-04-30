@@ -1,11 +1,13 @@
 - [General](#general)
 - [Endpoints](#endpoints)
-    - [Coordinates](#coordinates)
-    - [Login](#login)
     - [Users](#users)
-        - [Check username](#check-username)
+        - [Check if username is available](#check-username)
         - [Create user](#create-user)
         - [Get all users](#get-all-users)
+    - [Login](#login)
+    - [Logout](#logout)
+    - [Validate your session](#session-validation)
+    - [Coordinates](#coordinates)
     - [Locations](#locations)
         - [Set Location](#set-location)
         - [Get Location](#get-location)
@@ -14,85 +16,6 @@
 Base Uri: https://fap-backend-function-app.azurewebsites.net
 
 # Endpoints
-
-## Coordinates
-Route: /api/coordinates  
-Legacy route: /service/fapservice/getStandortPerAdresse
-
-HTTP Method: GET
-
-Headers:  
-|Name            |Value                          |Required                     |
-|----------------|-------------------------------|-----------------------------|
-|Accept          |application/json               |true                         |
-
-Parameters:
-|Name            |Type                           |Required                     |
-|----------------|-------------------------------|-----------------------------|
-|land            |string                         |true                         |
-|plz             |string                         |true                         |
-|ort             |string                         |true                         |
-|strasse         |string                         |true                         |
-
-Return codes:
-|Case             |Response Code                  |Content                      |
-|-----------------|-------------------------------|-----------------------------|
-|Ok               |200 OK                         |true                         |
-|Parameter missing|400 BadRequest                 |false                        |
-|Location unknown |404 NotFound                   |false                        |
-|Header missing   |415 UnsupportedMediaType       |false                        |
-
-Response JSON:
-```json
-{
-  "standort": {
-    "laengengrad": 0.0,
-    "breitengrad": 0.0
-  }
-}
-```
-
----
-
-## Login
-Route: /api/login  
-Legacy route: /service/fapservice/login
-
-HTTP Method: POST
-
-Headers:
-|Name            |Value                          |Required                     |
-|----------------|-------------------------------|-----------------------------|
-|Accept          |application/json               |true                         |
-|Content-Type    |application/json               |true                         |
-
-Request JSON:
-```json
-{
-  "loginName": "xxx-xxx",
-  "passwort": {
-    "passwort": "1234"
-  }
-}
-```
-
-Return codes:
-|Case                |Response Code                  |Content                      |
-|--------------------|-------------------------------|-----------------------------|
-|Ok                  |200 OK                         |true                         |
-|Parameter missing   |400 BadRequest                 |false                        |
-|Invalid Credentials |401 Unauthorized               |false                        |
-|Header missing      |415 UnsupportedMediaType       |false                        |
-|Database Offline    |503 Service Unavailable        |false                        |
-
-Response JSON:
-```json
-{
-  "sessionId": "xxx-xxx"
-}
-```
-
----
 
 ## Users
 ### Check username
@@ -145,8 +68,8 @@ Request JSON:
   "vorname": "",
   "nachname": "",
   "strasse": "",
-  "ort": "",
   "plz": "",
+  "ort": "",
   "land": "",
   "telefon": "",
   "email": {
@@ -158,10 +81,10 @@ Request JSON:
 Return codes:
 |Case             |Response Code                  |Content                      |
 |-----------------|-------------------------------|-----------------------------|
-|Ok               |200 OK                         |false                        |
+|Ok               |201 Created                    |false                        |
 |Parameter missing|400 BadRequest                 |false                        |
 |Header missing   |415 UnsupportedMediaType       |false                        |
-|Database Offline |503 Service Unavailable        |false                        |
+|Database offline |503 Service Unavailable        |false                        |
 
 Response JSON:  
 None
@@ -189,10 +112,13 @@ Return codes:
 |Case                |Response Code                  |Content                      |
 |--------------------|-------------------------------|-----------------------------|
 |Ok                  |200 OK                         |true                         |
+|No users found      |204 NoContent                  |false                        |
 |Parameter missing   |400 BadRequest                 |false                        |
 |Invalid Credentials |401 Unauthorized               |false                        |
-|No users found      |404 NotFound                   |false                        |
 |Header missing      |415 UnsupportedMediaType       |false                        |
+
+
+**Response JSON will change - see #41 for details**
 
 Response JSON:
 ```json
@@ -211,6 +137,99 @@ Response JSON:
 ```
 ---
 
+## Login
+Route: /api/login  
+Legacy route: /service/fapservice/login
+
+HTTP Method: POST
+
+Headers:
+|Name            |Value                          |Required                     |
+|----------------|-------------------------------|-----------------------------|
+|Accept          |application/json               |true                         |
+|Content-Type    |application/json               |true                         |
+
+
+**Request JSON is not being processed properly - see #42 for details**
+
+
+Request JSON:
+```json
+{
+  "loginName": "xxx-xxx",
+  "passwort": {
+    "passwort": "1234"
+  }
+}
+```
+
+Return codes:
+|Case                |Response Code                  |Content                      |
+|--------------------|-------------------------------|-----------------------------|
+|Ok                  |200 OK                         |true                         |
+|Parameter missing   |400 BadRequest                 |false                        |
+|Invalid Credentials |401 Unauthorized               |false                        |
+|Header missing      |415 UnsupportedMediaType       |false                        |
+|Database offline    |503 Service Unavailable        |false                        |
+
+Response JSON:
+```json
+{
+  "SessionId": "xxx-xxx"
+}
+```
+
+---
+
+## Logout
+Coming soon!
+
+---
+
+## Session validation
+Coming soon!
+
+---
+
+## Coordinates
+Route: /api/coordinates  
+Legacy route: /service/fapservice/getStandortPerAdresse
+
+HTTP Method: GET
+
+Headers:  
+|Name            |Value                          |Required                     |
+|----------------|-------------------------------|-----------------------------|
+|Accept          |application/json               |true                         |
+
+Parameters:
+|Name            |Type                           |Required                     |
+|----------------|-------------------------------|-----------------------------|
+|land            |string                         |true                         |
+|plz             |string                         |true                         |
+|ort             |string                         |true                         |
+|strasse         |string                         |true                         |
+
+Return codes:
+|Case             |Response Code                  |Content                      |
+|-----------------|-------------------------------|-----------------------------|
+|Ok               |200 OK                         |true                         |
+|Location unknown |204 NoContent                  |false                        |
+|Parameter missing|400 BadRequest                 |false                        |
+|Header missing   |415 UnsupportedMediaType       |false                        |
+
+Response JSON:
+```json
+{
+  "standort": {
+    "laengengrad": 0.0,
+    "breitengrad": 0.0
+  }
+}
+```
+
+---
+
 ## Locations
 ### Set Location
 Route: /api/setlocation  
@@ -223,20 +242,25 @@ Headers:
 |----------------|-------------------------------|-----------------------------|
 |Content-Type    |application/json               |true                         |
 
-Parameters:
-|Name            |Type                           |Required                     |
-|----------------|-------------------------------|-----------------------------|
-|login           |string                         |true                         |
-|session         |string                         |true                         |
-|latitude        |double                         |true                         |
-|longitude       |double                         |true                         |
+Request JSON:
+```json
+{
+  "loginName": "xxx-xxx",
+  "sitzung": "xxx-xxx",
+  "standort": {
+    "laengengrad": 0.0,
+    "breitengrad": 0.0
+  }
+}
+```
 
 Return codes:
 |Case               |Response Code                  |Content                      |
 |-------------------|-------------------------------|-----------------------------|
 |Ok                 |200 OK                         |false                        |
 |Parameter missing  |400 BadRequest                 |false                        |
-|Write in DB failed |503 Service Unavailable        |false                        |
+|Invalid Credentials|401 Unauthorized               |false                        |
+|Database offline   |503 Service Unavailable        |false                        |
 
 ---
 
@@ -256,22 +280,20 @@ Parameters:
 |----------------|-------------------------------|-----------------------------|
 |login           |string                         |true                         |
 |session         |string                         |true                         |
-|userId          |string                         |true                         |
+|id              |string                         |true                         |
 
 Return codes:
 |Case               |Response Code                  |Content                      |
 |-------------------|-------------------------------|-----------------------------|
 |Ok                 |200 OK                         |true                         |
+|No location set    |204 NoContent                  |false                        |
 |Parameter missing  |400 BadRequest                 |false                        |
-|No Location in DB  |503 Service Unavailable        |false                        |
-|User not logged in |401 Unauthorized               |false                        |
+|Invalid Credentials|401 Unauthorized               |false                        |
 
 Response JSON:
 ```json
-[
-    Coordinates: {
-        "longitude": 00.000,
-        "latitude": 00.000
-    }
-]
+{
+  "breitengrad": 0.0,
+  "laengengrad": 0.0
+}
 ```
