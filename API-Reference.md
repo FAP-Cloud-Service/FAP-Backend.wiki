@@ -228,7 +228,7 @@ Parameters:
 |----------------|-------------------------------|-----------------------------|
 |login           |string                         |true                         |
 |session         |string                         |true                         |
-|latitue         |double                         |true                         |
+|latitude        |double                         |true                         |
 |longitude       |double                         |true                         |
 
 Return codes:
