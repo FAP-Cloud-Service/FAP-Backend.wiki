@@ -182,7 +182,38 @@ Response JSON:
 ---
 
 ## Logout
-Coming soon!
+Route: /api/logout
+Legacy route: /service/fapservice/logout
+
+HTTP Method: POST
+
+Headers:
+|Name            |Value                          |Required                     |
+|----------------|-------------------------------|-----------------------------|
+|Accept          |application/json               |true                         |
+|Content-Type    |application/json               |true                         |
+
+Request JSON:
+```json
+{
+  "loginName": "xxx-xxx",
+  "sitzung": "xxx-xxx"
+}
+```
+
+Return codes:
+|Case                |Response Code                  |Content                      |
+|--------------------|-------------------------------|-----------------------------|
+|Ok                  |200 OK                         |true                         |
+|Parameter missing   |400 BadRequest                 |false                        |
+|Header missing      |415 UnsupportedMediaType       |false                        |
+
+Response JSON:
+```json
+{
+  "ergebnis": "true"
+}
+```
 
 ---
 
