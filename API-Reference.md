@@ -117,12 +117,10 @@ Return codes:
 |Invalid Credentials |401 Unauthorized               |false                        |
 |Header missing      |415 UnsupportedMediaType       |false                        |
 
-
-**Response JSON will change - see #41 for details**
-
 Response JSON:
 ```json
-[
+{
+  "benutzerliste": [
     {
         "loginName": "",
         "vorname": "",
@@ -133,7 +131,8 @@ Response JSON:
         "vorname": "",
         "nachname": ""
     }
-]
+  ]
+}
 ```
 ---
 
@@ -148,10 +147,6 @@ Headers:
 |----------------|-------------------------------|-----------------------------|
 |Accept          |application/json               |true                         |
 |Content-Type    |application/json               |true                         |
-
-
-**Request JSON is not being processed properly - see #42 for details**
-
 
 Request JSON:
 ```json
