@@ -315,7 +315,7 @@ Return codes:
 ---
 
 ### Get Location
-Route: /api/getlocation  
+Route: /api/location  
 Legacy route: /service/fapservice/getStandort
 
 HTTP Method: GET
