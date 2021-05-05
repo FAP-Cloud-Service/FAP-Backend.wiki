@@ -213,7 +213,31 @@ Response JSON:
 ---
 
 ## Session validation
-Coming soon!
+Route: /api/sessions/validate
+Legacy route: None
+
+HTTP Method: POST
+
+Headers:
+|Name            |Value                          |Required                     |
+|----------------|-------------------------------|-----------------------------|
+|Content-Type    |application/json               |true                         |
+
+Request JSON:
+```json
+{
+  "loginName": "xxx-xxx",
+  "sessionId": "xxx-xxx"
+}
+```
+
+Return codes:
+|Case                |Response Code                  |Content                      |
+|--------------------|-------------------------------|-----------------------------|
+|Session valid       |200 OK                         |false                        |
+|Parameter missing   |400 BadRequest                 |false                        |
+|Session invalid     |401 Unauthorized               |false                        |
+|Header missing      |415 UnsupportedMediaType       |false                        |
 
 ---
 
